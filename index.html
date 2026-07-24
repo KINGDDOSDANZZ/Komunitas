@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CDW · Komunitas Creator & Developer Web</title>
+
+    <!-- Font & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0d15;
+            color: #eef2ff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ===== GLOW & GRADIENT ===== */
+        .glow-text {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glow-border {
+            border: 1px solid rgba(167, 139, 250, 0.25);
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.08);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            padding: 1rem 0;
+            background: rgba(11, 13, 21, 0.75);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.3s;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: #a78bfa;
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: #8892b0;
+            letter-spacing: 0.3px;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .logo-sub {
+                display: inline-block;
+                margin-left: 0.3rem;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #c8d0e6;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-join-nav {
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            padding: 0.5rem 1.4rem;
+            border-radius: 100px;
+            font-weight: 600;
+            color: #fff !important;
+            transition: 0.3s;
+            box-shadow: 0 0 20px rgba(167, 139, 250, 0.25);
+        }
+
+        .btn-join-nav:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(167, 139, 250, 0.45);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.6rem;
+            color: #eef2ff;
+            cursor: pointer;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.12) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(96, 165, 250, 0.08) 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Community badge above heading */
+        .community-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(167, 139, 250, 0.08);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            padding: 0.4rem 1.2rem 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #a78bfa;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.06);
+        }
+
+        .community-badge i {
+            font-size: 0.8rem;
+            color: #60a5fa;
+        }
+
+        .community-badge .badge-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #34d399;
+            display: inline-block;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .hero-content h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 .highlight {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #a8b3d9;
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            padding: 0.9rem 2.5rem;
+            border-radius: 100px;
+            font-weight: 600;
+            color: #fff;
+            transition: 0.3s;
+            box-shadow: 0 0 30px rgba(167, 139, 250, 0.3);
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(167, 139, 250, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            padding: 0.9rem 2.5rem;
+            border-radius: 100px;
+            font-weight: 600;
+            color: #eef2ff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(167, 139, 250, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .hero-stats .stat h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-stats .stat p {
+            font-size: 0.9rem;
+            color: #8892b0;
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg at 50% 50%, rgba(167, 139, 250, 0.05), rgba(96, 165, 250, 0.05), rgba(52, 211, 153, 0.05), rgba(167, 139, 250, 0.05));
+            animation: spin 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-card .avatar-group {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-card .avatar-group .avatars {
+            display: flex;
+        }
+
+        .hero-card .avatar-group .avatars span {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 2px solid #0b0d15;
+            margin-right: -12px;
+        }
+
+        .hero-card .avatar-group .avatars span:nth-child(2) {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        }
+        .hero-card .avatar-group .avatars span:nth-child(3) {
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+        .hero-card .avatar-group .avatars span:nth-child(4) {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+        }
+
+        .hero-card .avatar-group .online-badge {
+            font-size: 0.8rem;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.12);
+            padding: 0.2rem 1rem;
+            border-radius: 100px;
+            border: 1px solid rgba(52, 211, 153, 0.2);
+        }
+
+        .hero-card h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .hero-card p {
+            color: #8892b0;
+            font-size: 0.95rem;
+        }
+
+        .hero-card .progress-bar {
+            margin-top: 1.2rem;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 100px;
+            height: 6px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .hero-card .progress-bar .fill {
+            height: 100%;
+            width: 78%;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            border-radius: 100px;
+        }
+
+        .hero-card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: #8892b0;
+        }
+
+        /* Community tag in hero card */
+        .hero-card .community-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #a78bfa;
+            background: rgba(167, 139, 250, 0.08);
+            padding: 0.25rem 1rem;
+            border-radius: 100px;
+            border: 1px solid rgba(167, 139, 250, 0.1);
+            letter-spacing: 0.3px;
+        }
+
+        .hero-card .community-tag i {
+            font-size: 0.6rem;
+        }
+
+        /* ===== SECTION TITLE ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title p {
+            color: #8892b0;
+            max-width: 560px;
+            margin: 0.5rem auto 0;
+        }
+
+        /* ===== FEATURES ===== */
+        .features {
+            padding: 5rem 0;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            padding: 2.2rem 1.8rem;
+            border-radius: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(167, 139, 250, 0.25);
+            box-shadow: 0 20px 60px rgba(167, 139, 250, 0.08);
+        }
+
+        .feature-card .icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #8892b0;
+            font-size: 0.95rem;
+        }
+
+        /* ===== MEMBERS ===== */
+        .members {
+            padding: 5rem 0;
+        }
+
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            padding: 2rem 1.5rem;
+            border-radius: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            transition: 0.4s;
+        }
+
+        .member-card:hover {
+            border-color: rgba(167, 139, 250, 0.2);
+            transform: scale(1.02);
+        }
+
+        .member-card .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .member-card .avatar.green {
+            background: linear-gradient(135deg, #34d399, #10b981);
+        }
+        .member-card .avatar.blue {
+            background: linear-gradient(135deg, #60a5fa, #3b82f6);
+        }
+        .member-card .avatar.pink {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+        }
+        .member-card .avatar.orange {
+            background: linear-gradient(135deg, #fb923c, #f97316);
+        }
+        .member-card .avatar.purple {
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+        }
+
+        .member-card h4 {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .member-card p {
+            color: #8892b0;
+            font-size: 0.9rem;
+        }
+
+        .member-card .role-badge {
+            display: inline-block;
+            margin-top: 0.6rem;
+            padding: 0.2rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(167, 139, 250, 0.12);
+            color: #a78bfa;
+            border: 1px solid rgba(167, 139, 250, 0.15);
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials {
+            padding: 5rem 0;
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            padding: 2rem;
+            border-radius: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(167, 139, 250, 0.2);
+        }
+
+        .testimonial-card .stars {
+            color: #fbbf24;
+            margin-bottom: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            color: #c8d0e6;
+            font-style: italic;
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonial-card .author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .testimonial-card .author .mini-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .testimonial-card .author .info h5 {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .testimonial-card .author .info p {
+            color: #8892b0;
+            font-size: 0.8rem;
+        }
+
+        /* ===== CTA / JOIN ===== */
+        .cta {
+            padding: 5rem 0;
+        }
+
+        .cta-box {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2.5rem;
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 2.5rem;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.2), rgba(96, 165, 250, 0.2));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .cta-box h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-box p {
+            color: #8892b0;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-box .btn-primary {
+            font-size: 1.1rem;
+            padding: 1rem 3rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 3rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            margin-top: 2rem;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer .socials {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer .socials a {
+            font-size: 1.4rem;
+            color: #8892b0;
+            transition: 0.3s;
+        }
+
+        .footer .socials a:hover {
+            color: #a78bfa;
+            transform: translateY(-3px);
+        }
+
+        .footer .copy {
+            color: #8892b0;
+            font-size: 0.9rem;
+        }
+
+        .footer .copy span {
+            color: #a78bfa;
+            font-weight: 600;
+        }
+
+        .footer .community-name {
+            font-size: 0.75rem;
+            color: #8892b0;
+            letter-spacing: 0.5px;
+            font-weight: 400;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .hero-card {
+                max-width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .community-badge {
+                font-size: 0.7rem;
+                padding: 0.3rem 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(11, 13, 21, 0.96);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transform: translateX(100%);
+                transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                padding: 2rem;
+            }
+
+            .nav-links.open {
+                transform: translateX(0);
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .btn-join-nav {
+                font-size: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .cta-box {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .cta-box h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .community-badge {
+                font-size: 0.6rem;
+                padding: 0.25rem 0.8rem;
+                gap: 0.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 1.5rem;
+            }
+
+            .hero-card {
+                padding: 1.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <span>CDW</span>
+                <span class="logo-sub">· KOMUNITAS DEVELOPER WEB &amp; CREATOR</span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#features">Fitur</a></li>
+                <li><a href="#members">Anggota</a></li>
+                <li><a href="#testimonials">Testimoni</a></li>
+                <li><a href="https://chat.whatsapp.com/KlDGhfyWyEVA5SOskdiaqD?s=cl&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="btn-join-nav"><i class="fas fa-rocket"></i> Gabung</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <!-- Community Badge -->
+                    <div class="community-badge">
+                        <span class="badge-dot"></span>
+                        <i class="fas fa-users"></i>
+                        KOMUNITAS DEVELOPER WEB &amp; CREATOR
+                    </div>
+
+                    <h1>
+                        Bangun Masa Depan <br>
+                        <span class="highlight">Bersama Komunitas</span>
+                    </h1>
+                    <p>
+                        Tempat berkumpulnya para <strong>Creator</strong> dan <strong>Developer Web</strong> 
+                        untuk berbagi, belajar, dan menciptakan karya luar biasa.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="https://chat.whatsapp.com/KlDGhfyWyEVA5SOskdiaqD?s=cl&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="btn-primary"><i class="fas fa-user-plus"></i> Gabung Sekarang</a>
+                        <a href="#features" class="btn-secondary"><i class="fas fa-compass"></i> Jelajahi</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <h3>1.2k+</h3>
+                            <p>Anggota Aktif</p>
+                        </div>
+                        <div class="stat">
+                            <h3>340+</h3>
+                            <p>Proyek Kolaborasi</p>
+                        </div>
+                        <div class="stat">
+                            <h3>56</h3>
+                            <p>Event & Workshop</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card">
+                        <div class="hero-card-content">
+                            <div class="avatar-group">
+                                <div class="avatars">
+                                    <span>D</span>
+                                    <span>R</span>
+                                    <span>M</span>
+                                    <span>A</span>
+                                </div>
+                                <span class="online-badge"><i class="fas fa-circle" style="font-size:0.5rem; vertical-align:middle;"></i> 12 online</span>
+                            </div>
+                            <h4>👋 Hai, <span class="glow-text">Danzz</span></h4>
+                            <p>Owner & Lead Developer · CDW</p>
+                            <div class="progress-bar">
+                                <div class="fill"></div>
+                            </div>
+                            <div class="card-footer">
+                                <span>🔥 8 proyek aktif</span>
+                                <span><i class="fas fa-star" style="color:#fbbf24;"></i> 4.9</span>
+                            </div>
+                            <!-- Community tag inside card -->
+                            <div class="community-tag">
+                                <i class="fas fa-tag"></i>
+                                KOMUNITAS DEVELOPER WEB &amp; CREATOR
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>✨ Fitur <span class="glow-text">Canggih</span></h2>
+                <p>Segala yang kamu butuhkan untuk berkembang bersama komunitas kami.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h3>Kolaborasi Real-time</h3>
+                    <p>Kerjakan proyek bersama anggota lain dengan fitur kolaborasi langsung.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-brain"></i></div>
+                    <h3>Mentoring & Workshop</h3>
+                    <p>Sesi belajar interaktif dari para expert, termasuk owner Danzz sendiri.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Project Showcase</h3>
+                    <p>Pamerkan portofolio dan dapatkan feedback membangun dari komunitas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon"><i class="fas fa-trophy"></i></div>
+                    <h3>Leaderboard & Badges</h3>
+                    <p>Dapatkan pengakuan atas kontribusi dan pencapaianmu di komunitas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MEMBERS ===== -->
+    <section class="members" id="members">
+        <div class="container">
+            <div class="section-title">
+                <h2>👥 Anggota <span class="glow-text">Komunitas</span></h2>
+                <p>Bertemu dengan para creator dan developer hebat dari berbagai latar belakang.</p>
+            </div>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="avatar">D</div>
+                    <h4>Danzz</h4>
+                    <p>Owner · Fullstack Dev</p>
+                    <span class="role-badge"><i class="fas fa-crown"></i> Founder</span>
+                </div>
+                <div class="member-card">
+                    <div class="avatar green">R</div>
+                    <h4>Rina</h4>
+                    <p>UI/UX Designer</p>
+                    <span class="role-badge">Design Lead</span>
+                </div>
+                <div class="member-card">
+                    <div class="avatar blue">M</div>
+                    <h4>Marcel</h4>
+                    <p>Frontend Dev</p>
+                    <span class="role-badge">React Expert</span>
+                </div>
+                <div class="member-card">
+                    <div class="avatar pink">A</div>
+                    <h4>Anya</h4>
+                    <p>Backend Dev</p>
+                    <span class="role-badge">Node.js</span>
+                </div>
+                <div class="member-card">
+                    <div class="avatar orange">F</div>
+                    <h4>Fajar</h4>
+                    <p>DevOps</p>
+                    <span class="role-badge">Cloud Architect</span>
+                </div>
+                <div class="member-card">
+                    <div class="avatar purple">S</div>
+                    <h4>Sinta</h4>
+                    <p>Content Creator</p>
+                    <span class="role-badge">Tech Writer</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>💬 Testimoni <span class="glow-text">Anggota</span></h2>
+                <p>Apa kata mereka tentang pengalaman bergabung di CDW.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>“Bergabung dengan CDW benar-benar mengubah karier saya. Banyak ilmu dan relasi berharga!”</blockquote>
+                    <div class="author">
+                        <div class="mini-avatar">R</div>
+                        <div class="info">
+                            <h5>Rina</h5>
+                            <p>UI/UX Designer</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <blockquote>“Owner Danzz sangat inspiratif. Workshop-nya selalu membuka wawasan baru tentang web dev.”</blockquote>
+                    <div class="author">
+                        <div class="mini-avatar green">M</div>
+                        <div class="info">
+                            <h5>Marcel</h5>
+                            <p>Frontend Dev</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+                    <blockquote>“Komunitas yang suportif dan selalu update dengan teknologi terbaru. Sangat direkomendasikan!”</blockquote>
+                    <div class="author">
+                        <div class="mini-avatar blue">A</div>
+                        <div class="info">
+                            <h5>Anya</h5>
+                            <p>Backend Dev</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA / JOIN ===== -->
+    <section class="cta" id="join">
+        <div class="container">
+            <div class="cta-box">
+                <h2>🚀 Siap Menjadi <span class="glow-text">Bagian dari CDW</span>?</h2>
+                <p>Bergabunglah dengan ribuan creator & developer web lainnya. Bersama Danzz dan tim, kita ciptakan karya luar biasa.</p>
+                <a href="https://chat.whatsapp.com/KlDGhfyWyEVA5SOskdiaqD?s=cl&p=a&mlu=4" target="_blank" rel="noopener noreferrer" class="btn-primary"><i class="fas fa-paper-plane"></i> Daftar Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="logo" style="font-size:1.2rem;">
+                    <i class="fas fa-code"></i>
+                    <span>CDW</span>
+                    <span style="font-weight:400; color:#8892b0; font-size:0.7rem; margin-left:0.5rem; letter-spacing:0.3px;">KOMUNITAS DEVELOPER WEB &amp; CREATOR</span>
+                </div>
+                <div class="socials">
+                    <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+                <div class="copy">
+                    &copy; 2026 · built with <i class="fas fa-heart" style="color:#a78bfa;"></i> by <span>Danzz</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JS ===== -->
+    <script>
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('open')) {
+                icon.className = 'fas fa-times';
+            } else {
+                icon.className = 'fas fa-bars';
+            }
+        });
+
+        // Close nav on link click (mobile)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                const icon = hamburger.querySelector('i');
+                icon.className = 'fas fa-bars';
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(11, 13, 21, 0.92)';
+                navbar.style.borderBottom = '1px solid rgba(167, 139, 250, 0.08)';
+            } else {
+                navbar.style.background = 'rgba(11, 13, 21, 0.75)';
+                navbar.style.borderBottom = '1px solid rgba(255, 255, 255, 0.05)';
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Counter animation for stats
+        const stats = document.querySelectorAll('.hero-stats .stat h3');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const text = el.textContent;
+                    const num = parseInt(text.replace(/[^0-9]/g, ''));
+                    if (!isNaN(num)) {
+                        let current = 0;
+                        const increment = Math.ceil(num / 50);
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= num) {
+                                el.textContent = text.includes('+') ? num + '+' : num;
+                                clearInterval(timer);
+                            } else {
+                                el.textContent = text.includes('+') ? current + '+' : current;
+                            }
+                        }, 30);
+                    }
+                    observer.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        stats.forEach(stat => observer.observe(stat));
+    </script>
+
+</body>
+</html>
